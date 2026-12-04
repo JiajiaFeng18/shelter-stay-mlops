@@ -1,45 +1,77 @@
-# B 同学的建模与交接说明
+# Shelter Stay Modeling and Handoff Guide
 
-## 已验证的本地版本 1.0.0
+The model ranks dogs at intake by their risk of staying at the Austin Animal Center for more than 30 days. The evaluation compares the model with a fixed age-and-condition rule under the same watch-list capacity.
 
-基于 `feature/data-ingestion` 的提交 `1e3d2a3`，使用 Austin 开放数据和上面的时间口径。为兼容 pandas 2.3.3，清洗时将 ShelterBuddy 的 `sys_days_in_shelter` 转为 schema 要求的 `float64`。入所和出所清洗表分别有 101,811 和 101,787 行，两张表均通过 A 的 Pandera 校验。
+## Results for version 1.0.0
 
-| 测试结果 | PR-AUC（AP） | Recall@Top20% | 1,315 个名额中命中的长住 |
+The test set covers intakes from January 2024 through March 2025, with follow-up through May 5, 2025. Of 6,591 eligible intake episodes, 6,575 had a known or inferred label. Among those, 1,959 were labeled as long stays, including 314 inferred from open records under the labeling rule described below.
+
+| Method | PR-AUC (average precision) | Recall at top 20% | Long stays found in 1,315 slots |
 | --- | ---: | ---: | ---: |
-| 年龄 + 健康规则 | 0.2988 | 21.03% | 412 |
-| FLAML 选出的 LightGBM | 0.4692 | 35.12% | 688 |
+| Age-and-condition rule | 0.2988 | 21.03% | 412 |
+| LightGBM selected by FLAML | 0.4692 | 35.12% | 688 |
 
-测试期间 6,591 次有效入所里，16 次标签未知。其余 6,575 次中有 1,959 次正例，其中 314 次依据 A 对未出所记录的规则推定。相同名额多找到 276 次长住。FLAML 名单仍漏掉 1,271 次长住，入选的 627 次最终为短住。按这一份名单分季度复盘，2024 年第二季度的召回最低，490 次长住中命中 139 次（28.37%）。可以用逐条分数追查原因。
+At the same capacity, LightGBM identified **276 additional long stays** and improved recall by **14.09 percentage points**. Its watch list contained 688 long stays and 627 short stays. Another 1,271 long stays fell outside the list. Recall was lowest for dogs admitted in the second quarter of 2024, when the model identified 139 of 490 long stays (28.37%).
 
-- [指标对比](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/comparison.csv)、[各时期样本数](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/cohorts.csv)、[季度误差](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/quarterly_errors.csv) 和 [PR 曲线](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/test_pr_curve.png)。
-- [模型版本与请求样例](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/model.json)。本地 MLflow 注册名 `shelter-stay-risk`，registry version `1`，版本标签 `semver=1.0.0`，别名 `champion`。第一条样例请求在回读模型后的分数约为 `0.161114`。
-- 交接包 `shelter-stay-risk-1.0.0.zip` 包含 MLflow 模型、预处理和依赖清单。在另一台机器解压后，安装包内的 `requirements.txt`，然后用 `mlflow.pyfunc.load_model(解压目录)` 加载。使用别名加载时，C 需要连到存有该版本的共享注册表。
+- [Validation and test metrics](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/comparison.csv)
+- [Cohort dates and label counts](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/cohorts.csv)
+- [Quarterly error breakdown](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/quarterly_errors.csv)
+- [Test precision-recall curve](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/test_pr_curve.png)
+- [Model version, sample request, and expected score](reports/modeling/80caea93df1c4a08b40aa7ca5367ffc1/model.json)
 
-## 数据流
+The model was registered in the local MLflow registry as `shelter-stay-risk`, version `1`, with the tag `semver=1.0.0` and the alias `champion`. After reloading the registered model, the sample request in `model.json` returned a score of approximately `0.161114`.
 
-一行表示一只狗的一次入所。建模入口读取 A 生成的 `data/interim/intakes_clean.parquet` 和 `outcomes_clean.parquet`，只选 legacy 系统。每个截止日都调用 A 的 `build_stays(as_of=...)` 重新配对、排除非收容事件和确定标签。这样会同时隐藏未来的结局和未来的再次入所。A 的 `sample_stays.parquet` 适合看字段、做接口测试。正式历史回测需要上面两张清洗表，或者由 A 按各截止日分别提供完整快照。
+## Data and labeling
 
-预测目标为停留时长严格大于 30 天，恰好 30 天出所为 0。对未配对到结局的记录，沿用 A 的口径：截止时没有后续入所记录且已超过 30 天、至多 365 天的记为正例。这些正例是根据记录推定的。其余未知标签不进监督训练和指标分母。时间按 Austin 本地时间解释。
+Each row represents one intake episode for one dog. The modeling pipeline builds on commit `1e3d2a3` of `feature/data-ingestion` and reads two cleaned tables:
 
-| 用途 | 入所日期（含首尾日） | 已知事件截至 | 模型操作 |
-| --- | --- | --- | --- |
-| 搜索用训练集 | 2021-01-01 至 2022-12-31 | 2022-12-31 当天结束 | 学习预处理，在此拟合候选模型 |
-| 验证集 | 2023-01-01 至 2023-12-31 | 2023-12-31 当天结束 | 根据验证 AP 选择模型和参数 |
-| 最终拟合集 | 2021-01-01 至 2023-12-31 | 2023-12-31 当天结束 | 锁定选择，用新快照重新拟合 |
-| 测试集 | 2024-01-01 至 2025-03-31 | 2025-05-05 当天结束 | 一次离线评估，与固定规则并排比较 |
+- `data/interim/intakes_clean.parquet`
+- `data/interim/outcomes_clean.parquet`
 
-ShelterBuddy 迁移后的记录留给 D 分析分布变化。项目提案指定了训练和测试年份。2023 整年作为验证期，是本次实现的选择。
+The cleaned tables contain 101,811 intake records and 101,787 outcome records across both source systems. Both passed Pandera validation. During cleaning, the ShelterBuddy field `sys_days_in_shelter` is cast to `float64` to match the schema under pandas 2.3.3. The historical evaluation uses legacy-system records. Post-migration ShelterBuddy records are reserved for drift analysis.
 
-## 特征与规则
+For each evaluation cutoff, `build_stays(as_of=...)` uses the events available by that date to match intakes to outcomes, exclude non-stay events, and assign labels. This matters for repeat admissions: a later intake can change which outcome belongs to an earlier episode. Rebuilding the cohort at each cutoff keeps both future outcomes and future readmissions out of the historical snapshot.
 
-- 输入包括入所时间、年龄天数、入所类型、入所健康状况、性别、是否绝育、品种和毛色。时间转为月份和星期；类别规范大小写后独热编码，训练时合并低频类别，预测时可以接收新类别。数值缺失用拟合期中位数处理，类别缺失保留为单独类别。
-- `animal_id` 仅用于配对和评估定位。特征由显式名单生成，`outcome_time`、`outcome_type`、`next_intake_time`、`stay_days` 和 `label_status` 都无法进入模型。此版本也省去了需要 C 查询历史记录的 `n_prior_intakes`。
-- 固定规则满 7 岁加 1 分，入所健康状况为 Sick、Injured 或 Medical 加 1 分，范围为 0 至 2。缺失的分项加 0。阈值和类别是本次实验的假设，规则分数只用于排序。
-- FLAML 在 LightGBM 和随机森林之间搜索，目标为验证集的 average precision，随机种子 42，默认预算 120 秒。基于时间预算的搜索在不同机器上可能选出不同参数，具体实验以 `model.json` 和 MLflow run 为准。
+| Episode status at the cutoff | Label |
+| --- | --- |
+| Recorded outcome more than 30 days after intake | `1` |
+| Recorded outcome at or before 30 days, including exactly 30 days | `0` |
+| No matched outcome or subsequent intake, with more than 30 and at most 365 days elapsed | `1` (inferred) |
+| Insufficient follow-up, an invalid stay, or an unresolved data gap | Unknown |
 
-## 在本地复现
+Unknown labels are excluded from supervised training and evaluation. All timestamps use Austin local time. `sample_stays.parquet` is useful for inspecting columns and testing interfaces. Reproducing the historical evaluation requires the two cleaned tables or complete snapshots for each cutoff.
 
-在仓库根目录使用 Python 3.12。下面是 PowerShell 命令，直接调用虚拟环境解释器，无需激活。
+## Time-based training and evaluation
+
+| Stage | Intake dates, inclusive | Events available through end of day | Labeled episodes | Purpose |
+| --- | --- | --- | ---: | --- |
+| Training | 2021-01-01 to 2022-12-31 | 2022-12-31 | 12,434 | Fit preprocessing and candidate models |
+| Validation | 2023-01-01 to 2023-12-31 | 2023-12-31 | 4,848 | Select the estimator and hyperparameters using average precision |
+| Final fit | 2021-01-01 to 2023-12-31 | 2023-12-31 | 17,483 | Rebuild labels at the later cutoff and refit the selected model |
+| Test | 2024-01-01 to 2025-03-31 | 2025-05-05 | 6,575 | Compare the final model and the fixed rule on held-out intakes |
+
+The project proposal specifies the training and test years. This implementation uses the full 2023 calendar year for validation. The final-fit count differs from the sum of the training and validation counts because some earlier episodes gained labels by the later cutoff.
+
+## Intake features and baseline
+
+The model uses eight intake fields: `intake_time`, `age_days`, `intake_type`, `intake_condition`, `sex`, `neutered`, `breed`, and `color`.
+
+Preprocessing extracts the month and day of the week from `intake_time`. It normalizes categorical values to lowercase, groups infrequent categories during fitting, and applies one-hot encoding. The encoder accepts previously unseen categories at prediction time. Missing numeric values use the training median, and missing categorical values receive a separate marker.
+
+An explicit feature list keeps `outcome_time`, `outcome_type`, `next_intake_time`, `stay_days`, and `label_status` out of model inputs. `animal_id` supports episode matching and evaluation. The model also omits `n_prior_intakes` so the serving API can score a request without looking up an animal's intake history.
+
+The fixed baseline assigns one point for each of the following conditions:
+
+- The dog is at least seven years old (`age_days >= 7 * 365`).
+- The intake condition is `Sick`, `Injured`, or `Medical`.
+
+A missing value contributes zero points for that condition. The age threshold and health categories were fixed for this experiment. The resulting score ranges from 0 to 2 and is used to rank episodes.
+
+FLAML searches over LightGBM and random forest classifiers using validation average precision. The random seed is `42`, and the default search budget is 120 seconds. A time-limited search can select different configurations on different machines. The MLflow run and `model.json` record the configuration used for the reported results.
+
+## Reproduce the run locally
+
+Run the following PowerShell commands from the repository root with Python 3.12:
 
 ```powershell
 python -m venv .venv
@@ -47,53 +79,77 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-本地交付副本已放好经过校验的两张清洗表。在新的 Git checkout 上，先向 A 获取这两张表放进 `data/interim/`，也可以运行以下两条命令生成它们。
+For a fresh checkout, place the two validated Parquet files in `data/interim/`, or generate them from the public data source:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.data.ingest
 .\.venv\Scripts\python.exe -m src.data.clean
 ```
 
-建模命令默认创建本地 MLflow 实验和新的 registry version。下例用于在新环境建立第一个版本，`--champion` 会绑定或更新该环境的服务别名。已有共享注册表时，可先省略这个参数，比较验证集结果后再决定推广哪个版本。若要试参数，请使用验证集。在展示最终测试结果之后再针对该测试集调参，会使它失去独立性。
+To train the model, register it in a fresh local environment, and open the MLflow UI:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.modeling.train --budget 120 --semver 1.0.0 --champion
 .\.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlruns/registry.db --port 5000
 ```
 
-在浏览器打开 <http://127.0.0.1:5000>。在 Experiments 中看验证集和测试集指标，在 Models 中看模型版本、`semver` 标签和 `champion` 别名。使用团队的共享 MLflow 时，运行前将 `MLFLOW_TRACKING_URI` 设置为团队地址，确保 C 的容器也能访问相同的模型工件。
+Open <http://127.0.0.1:5000>. Under **Experiments**, inspect the validation and test metrics. Under **Models**, inspect the registered version, `semver` tag, and `champion` alias.
 
-## 结果文件
+Each training run creates a new registry version. The `--champion` flag assigns or updates the serving alias. When comparing candidates in a shared registry, omit the flag until the team has selected a version using validation results. Reserve the held-out test set for final evaluation.
 
-每次运行在 `reports/modeling/<run_id>/` 单独生成结果，MLflow 同时保存搜索日志和评估文件。
+For a shared deployment, set `MLFLOW_TRACKING_URI` to the team's tracking server before training. The API container must also be able to reach the registry and its model artifacts.
 
-| 文件 | 用法 |
+## Evaluation artifacts
+
+Each run writes results to `reports/modeling/<run_id>/`. MLflow also stores the search log and evaluation artifacts.
+
+| File | Contents |
 | --- | --- |
-| `cohorts.csv` | 核对时间窗口、用于建模的样本数、未知标签数、正例数 |
-| `comparison.csv` | 验证集和测试集各有 baseline 与 FLAML 两行 |
-| `test_pr_curve.png` | 报告或幻灯片使用的测试集 PR 曲线 |
-| `quarterly_errors.csv` | 按入所季度统计命中的长住、漏掉的长住和误报 |
-| `test_scores.parquet` | 给 D 的逐次入所标签和两个模型分数，可按 source、animal_id、intake_time 连接原始输入 |
-| `model.json` | 给 C 的模型 URI、版本、实际请求示例和期望风险分数 |
+| `cohorts.csv` | Intake windows, label cutoffs, eligible episodes, known and unknown label counts, and positive counts |
+| `comparison.csv` | Baseline and FLAML metrics for the validation and test sets |
+| `test_pr_curve.png` | Precision-recall curve for the held-out test set |
+| `quarterly_errors.csv` | Long stays identified, long stays missed, and false positives by intake quarter |
+| `test_scores.parquet` | Episode keys, labels, label status, model risk scores, and baseline scores |
+| `model.json` | Model URI, registry version, selected configuration, sample request, and expected score |
 
-PR-AUC 采用 scikit-learn 的 average precision（AP）。Recall@Top20% 对整个有标签的测试队列按风险从高到低排序，取向上取整的 20%，再计算其中真长住数占所有真长住数的比例。两种方法使用相同入所记录和容量。分数相同时，按固定的入所记录键哈希打破平局。C 的每日 watch list 可以按天排序；这张离线表衡量整个留出队列的召回率。
+**PR-AUC** is reported as scikit-learn's average precision (AP).
 
-## C 和 D 怎么接
+**Recall at top 20%** measures the share of all labeled long stays captured within a fixed watch-list capacity. For a cohort of `N` labeled episodes, each method ranks the same episodes and selects the first `ceil(0.20 * N)`. A deterministic hash of the episode key breaks score ties. On the test set, the capacity was 1,315 and the recall denominator was 1,959 long stays.
 
-C 在同一注册表加载模型即可调用；预处理随模型打包。输入是已统一到 A 的命名和单位的一行或多行记录。`intake_time` 为必填的本地 ISO 时间字符串，`age_days` 为数值，`neutered` 为布尔值，其他特征为字符串。返回值与输入逐行对应，范围 0 至 1，表示长住风险排序分数。接口对外可以包装为 `risk_score`，未做概率校准。
+The quarterly report breaks down the same overall list by intake quarter. The share selected can therefore vary by quarter. A daily watch list uses a separate ranking within each day and should be evaluated at its own daily capacity.
+
+## Deployment and monitoring handoff
+
+### Load and score the model
+
+The MLflow model includes the fitted preprocessing pipeline. It accepts one or more rows using the cleaned intake field names and units. `intake_time` is a required local ISO timestamp string, `age_days` is numeric, and `neutered` is boolean. The remaining fields are strings.
+
+The model returns one score per input row, in input order. Scores range from 0 to 1 and can be exposed by the API as `risk_score`. They are intended for ranking and have not been calibrated as probabilities.
 
 ```python
 import mlflow
 import pandas as pd
 
-mlflow.set_tracking_uri("sqlite:///mlruns/registry.db")  # 团队部署时换为共享地址
+# Use the shared tracking URI when running in the API container.
+mlflow.set_tracking_uri("sqlite:///mlruns/registry.db")
 model = mlflow.pyfunc.load_model("models:/shelter-stay-risk@champion")
+
 request = pd.DataFrame([{
-    "intake_time": "2024-02-01T10:30:00", "age_days": 2555.0,
-    "intake_type": "Stray", "intake_condition": "Injured", "sex": "Male",
-    "neutered": True, "breed": "Mixed Breed", "color": "Black"
+    "intake_time": "2024-02-01T10:30:00",
+    "age_days": 2555.0,
+    "intake_type": "Stray",
+    "intake_condition": "Injured",
+    "sex": "Male",
+    "neutered": True,
+    "breed": "Mixed Breed",
+    "color": "Black",
 }])
+
 risk_score = float(model.predict(request)[0])
 ```
 
-D 可用 `test_scores.parquet` 建立离线参照，并保留三字段入所键，以便日后与回填标签连接。报告按季度使用同一份整体前 20% 名单，因此各季度入选比例可以不同。部署后 API 的逐条一致性、每日名单容量和迁移后的性能，需要在 C 和 D 的环境中另行验证。
+The separate handoff archive, `shelter-stay-risk-1.0.0.zip`, contains the MLflow model, preprocessing code, and dependency list. To score on another machine, extract the archive, install its `requirements.txt`, and pass the extracted directory to `mlflow.pyfunc.load_model()`. To verify the deployment against the registered model, use the exact `sample_request` and `sample_score` from `model.json`.
+
+### Monitor predictions
+
+Use `test_scores.parquet` as the offline reference. Preserve the episode key (`source`, `animal_id`, `intake_time`) when logging predictions so later outcomes can be matched to the correct admission. Deployment checks should cover per-record agreement with the reference scores, daily watch-list capacity, and performance after the ShelterBuddy migration as follow-up labels become available.
