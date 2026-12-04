@@ -1,0 +1,29 @@
+{
+  "run_id": "80caea93df1c4a08b40aa7ca5367ffc1",
+  "registered_name": "shelter-stay-risk",
+  "registry_version": 1,
+  "semver": "1.0.0",
+  "model_uri": "models:/shelter-stay-risk@champion",
+  "best_estimator": "lgbm",
+  "best_config": {
+    "n_estimators": 34,
+    "num_leaves": 85,
+    "min_child_samples": 6,
+    "learning_rate": 0.19597287973932462,
+    "log_max_bin": 8,
+    "colsample_bytree": 0.6605198761342479,
+    "reg_alpha": 0.006015619143373189,
+    "reg_lambda": 0.04832646009027543
+  },
+  "sample_request": {
+    "intake_time": "2021-01-01T14:28:00",
+    "age_days": 365.0,
+    "intake_type": "Public Assist",
+    "intake_condition": "Normal",
+    "sex": "Female",
+    "neutered": false,
+    "breed": "Labrador Retriever",
+    "color": "Black/White"
+  },
+  "sample_score": 0.16111385164901795
+}

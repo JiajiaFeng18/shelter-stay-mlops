@@ -14,3 +14,7 @@ __pycache__/
 # local reports
 *_report.txt
 peek_output.txt
+
+# Generated per-episode data and search history are retained locally and in MLflow.
+/reports/modeling/*/test_scores.parquet
+/reports/modeling/*/flaml.log

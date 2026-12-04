@@ -149,7 +149,7 @@ def clean_new_outcomes(raw: pd.DataFrame) -> pd.DataFrame:
         "outcome_type": df["outcome_status"].str.strip(),
         "outcome_subtype": df["euthanasia_reason"].str.strip(),
         "sys_intake_time": parse_local_time(df["intake_date"]),
-        "sys_days_in_shelter": pd.to_numeric(df["days_in_shelter"], errors="coerce"),
+        "sys_days_in_shelter": pd.to_numeric(df["days_in_shelter"], errors="coerce").astype("float64"),
     })
     return out
 
