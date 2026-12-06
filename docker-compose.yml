@@ -1,0 +1,39 @@
+# Serving stack: MLflow tracking server + registry, and the scoring API.
+#
+#   docker compose up -d mlflow
+#   MLFLOW_TRACKING_URI=http://127.0.0.1:5001 python -m src.modeling.train --champion
+#   docker compose up -d --build api
+#
+# Host ports: MLflow UI on 5001 (5000 is taken by AirPlay on macOS), API on 8000.
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/mlflow.Dockerfile
+    image: shelter-stay-mlflow:2.22.5
+    ports:
+      - "${MLFLOW_PORT:-5001}:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: shelter-stay-api:${API_TAG:-local}
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_URI: models:/shelter-stay-risk@champion
+      MODEL_LOAD_RETRIES: "20"
+      PREDICTION_LOG_PATH: /app/logs/predictions.jsonl
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:
