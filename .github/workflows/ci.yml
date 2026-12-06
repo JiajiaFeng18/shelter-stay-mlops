@@ -51,6 +51,10 @@ jobs:
           cache-from: type=gha,scope=api
           cache-to: type=gha,mode=max,scope=api
 
+      # Create the bind-mounted log folder before any container does, so it is not owned by root.
+      - name: Prepare log folder
+        run: mkdir -p logs && chmod 777 logs
+
       - name: Start MLflow registry
         run: docker compose up -d --build --wait mlflow
 
@@ -58,9 +62,7 @@ jobs:
         run: docker compose run --rm --no-deps api python -m scripts.publish_model --synthetic --semver 0.0.1
 
       - name: Start API
-        run: |
-          mkdir -p logs && chmod 777 logs
-          docker compose up -d --no-build api
+        run: docker compose up -d --no-build api
 
       - name: Smoke test
         run: python scripts/smoke_test.py --url http://127.0.0.1:8000 --wait 120

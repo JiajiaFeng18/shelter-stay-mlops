@@ -18,6 +18,7 @@ python -m src.modeling.train --champion
 Requires Docker and the Python environment from [MODELING.md](MODELING.md) (`requirements-model.txt`). Commands are for macOS/Linux, run from the repository root.
 
 ```bash
+mkdir -p logs   # on Linux, also chmod 777 logs so the container user can write to it
 docker compose up -d --build mlflow
 MLFLOW_TRACKING_URI=http://127.0.0.1:5001 python -m src.modeling.train --budget 120 --semver 1.0.0 --champion
 docker compose up -d --build api
