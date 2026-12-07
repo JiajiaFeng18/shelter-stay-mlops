@@ -1,0 +1,6 @@
+field,legacy_test_2024,new_system_raw,new_system_mapped
+intake_type,1.0,0.481,0.993
+intake_condition,0.996,0.167,0.171
+breed,0.863,0.683,0.864
+color,0.97,0.898,0.964
+intake_condition_missing,0.0,0.829,0.829

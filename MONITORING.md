@@ -88,6 +88,7 @@ Defined in `monitoring/prometheus/alert_rules.yml` and validated in CI with `pro
 | `changed_test` (assignment step 8) | `age_days` replaced by uniform random ages from 0 to 20 years, and `intake_type` and `intake_condition` swapped | All records still scored. Drift on `age_days`, `intake_type`, `intake_condition` and the risk score; unseen-category alerts; lower PR-AUC and recall |
 | `dirty_test` | 3% impossible ages (−30 or 40,000 days), 2% `sex` = "Neutered Male", `color` column removed | Bad rows rejected with 422 and counted by field; `HighRejectionRate` and `MissingFeatureSpike` fire |
 | `migration` | Real ShelterBuddy intakes after May 2025 (`scripts/make_migration_set.py`) | Real-world drift from the system change, and performance on labels known so far |
+| `migration_mapped` | The same intakes with ShelterBuddy values mapped onto the legacy vocabulary (`src/data/harmonize.py`, see [DATA.md](DATA.md)) | Fewer unseen categories and less drift than `migration`; shows how much of the loss the mapping recovers |
 
 The `random_age` and `swap` scenarios apply one change each, to show which change costs more.
 
@@ -101,6 +102,7 @@ Fill in from `reports/deployment/<name>/metrics.json` and `reports/monitoring/<n
 | changed_test | | | | | |
 | dirty_test | | | | | |
 | migration | | | | | |
+| migration_mapped | | | | | |
 
 ## Tests and CI
 
