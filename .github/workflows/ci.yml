@@ -26,8 +26,9 @@ jobs:
           cache-dependency-path: |
             requirements-model.txt
             requirements-api.txt
+            requirements-monitoring.txt
       - name: Install dependencies
-        run: pip install -r requirements-model.txt -r requirements-api.txt
+        run: pip install -r requirements-model.txt -r requirements-api.txt -r requirements-monitoring.txt
       - name: Run pytest
         run: python -m pytest -q
 
@@ -69,6 +70,17 @@ jobs:
 
       - name: Prediction log was written
         run: test "$(wc -l < logs/predictions.jsonl)" -ge 7
+
+      - name: Prometheus metrics are exposed
+        run: |
+          curl -fsS http://127.0.0.1:8000/metrics > metrics.txt
+          grep -E '^shelter_records_scored_total\{endpoint="predict"\} [1-9]' metrics.txt
+          grep -E '^shelter_model_info\{' metrics.txt
+
+      - name: Prometheus config and alert rules are valid
+        run: >
+          docker run --rm --entrypoint promtool -v "$PWD/monitoring/prometheus:/etc/prometheus:ro"
+          prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
 
       - name: Show container logs
         if: always()

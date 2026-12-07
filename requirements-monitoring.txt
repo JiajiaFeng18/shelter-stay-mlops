@@ -1,0 +1,3 @@
+# Monitoring job (role D). The API image gets prometheus-client from requirements-api.txt.
+evidently==0.7.23
+prometheus-client==0.26.0

@@ -7,6 +7,8 @@ records). Rows the API rejects with 422 are counted and dropped, not silently sc
         --reference reports/modeling/<run_id>/test_scores.parquet --daily
 
 Writes reports/deployment/<name>/metrics.json and scored.parquet (risk score per episode).
+Every request carries X-Request-ID "<name>-...", so the prediction log and the monitoring job
+(src/monitoring/job.py --tag <name>) can pick out the records of one replay.
 """
 import argparse
 from datetime import datetime, timezone
@@ -38,11 +40,14 @@ def to_payload(rows: pd.DataFrame) -> list[dict]:
     return out.to_dict("records")
 
 
-def score_batch(client: httpx.Client, records: list[dict], index: list[int]):
+def score_batch(client: httpx.Client, records: list[dict], index: list[int], tag: str = "replay"):
     """Score one batch; on 422 drop the offending rows and retry the rest."""
     rejected = {}
+    attempt = 0
     while records:
-        resp = client.post("/predict/batch", json={"intakes": records})
+        attempt += 1
+        resp = client.post("/predict/batch", json={"intakes": records},
+                           headers={"X-Request-ID": f"{tag}-batch{index[0]}-try{attempt}"})
         if resp.status_code == 200:
             body = resp.json()
             return [p["risk_score"] for p in body["predictions"]], index, rejected, body["model_version"]
@@ -61,11 +66,12 @@ def score_batch(client: httpx.Client, records: list[dict], index: list[int]):
     return [], [], rejected, None
 
 
-def daily_recall(client: httpx.Client, rows: pd.DataFrame) -> dict:
+def daily_recall(client: httpx.Client, rows: pd.DataFrame, tag: str = "replay") -> dict:
     """Call /watchlist once per intake day and measure recall at each day's own 20% capacity."""
     caught = positives = flagged = 0
     for day, group in rows.groupby(rows["intake_time"].dt.date):
-        resp = client.post("/watchlist", json={"date": str(day), "intakes": to_payload(group)})
+        resp = client.post("/watchlist", json={"date": str(day), "intakes": to_payload(group)},
+                           headers={"X-Request-ID": f"{tag}-day{day}"})
         resp.raise_for_status()
         on_list = {e["animal_id"] for e in resp.json()["ranked"] if e["on_watch_list"]}
         hit = group["animal_id"].isin(on_list)
@@ -93,7 +99,7 @@ def main():
     with httpx.Client(base_url=args.url, timeout=300) as client:
         for start in range(0, len(rows), args.batch_size):
             idx = list(range(start, min(start + args.batch_size, len(rows))))
-            got, kept, bad, ver = score_batch(client, payload[start:idx[-1] + 1], idx)
+            got, kept, bad, ver = score_batch(client, payload[start:idx[-1] + 1], idx, args.name)
             scores[kept] = got
             rejected.update(bad)
             version = ver or version
@@ -111,7 +117,7 @@ def main():
             labelled["label"] = labelled["label"].astype(int)
             result["metrics"] = ranking_metrics(labelled, labelled["risk_score"].to_numpy())
             if args.daily:
-                result["daily_watchlist"] = daily_recall(client, labelled)
+                result["daily_watchlist"] = daily_recall(client, labelled, args.name)
 
     if args.reference:
         ref = pd.read_parquet(args.reference)[KEY + ["risk_score"]].rename(columns={"risk_score": "offline_score"})

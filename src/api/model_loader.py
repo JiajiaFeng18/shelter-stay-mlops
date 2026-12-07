@@ -4,7 +4,7 @@ The API always asks for `models:/shelter-stay-risk@champion`, so publishing a ne
 moving the alias in the registry; the API code and image stay the same. `MODEL_URI=stub` swaps in a
 fixed-score model so the API, CI and monitoring can run without a registry.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import logging
 import re
@@ -24,6 +24,8 @@ REGISTRY_URI = re.compile(r"^models:/(?P<name>[^/@]+)(?:@(?P<alias>[^/]+)|/(?P<v
 class LoadedModel:
     predict: Callable[[pd.DataFrame], np.ndarray]
     info: dict
+    # Category values seen in training, used by monitoring to count unseen values. Empty for the stub.
+    vocabulary: dict = field(default_factory=dict)
 
 
 def _stub() -> LoadedModel:
@@ -62,8 +64,10 @@ def load_model(model_uri: str, tracking_uri: str | None, retries: int = 1, wait_
                 info = _registry_info(model_uri)
                 uri = f"models:/{info['name']}/{info['version']}" if info["version"] else model_uri
                 pyfunc = mlflow.pyfunc.load_model(uri)
+                from src.api.metrics import training_vocabulary
+
                 model = LoadedModel(predict=lambda frame: np.asarray(pyfunc.predict(frame), dtype=float),
-                                    info=info)
+                                    info=info, vocabulary=training_vocabulary(pyfunc))
                 break
             except Exception as err:  # registry not up yet, alias missing, artifact unreachable
                 if attempt == retries:

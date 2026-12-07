@@ -4,6 +4,7 @@ Endpoints
     GET  /health          liveness: the process is up
     GET  /ready           readiness: a model is loaded (503 otherwise)
     GET  /model           which registry version is being served
+    GET  /metrics         Prometheus metrics for monitoring (see src/api/metrics.py)
     POST /model/reload    reload MODEL_URI, e.g. after the champion alias moved
     POST /predict         score one intake
     POST /predict/batch   score up to 10,000 intakes, returned in input order
@@ -26,6 +27,7 @@ import logging
 import os
 from pathlib import Path
 import threading
+import time
 import uuid
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
@@ -34,6 +36,7 @@ from fastapi.responses import JSONResponse
 import numpy as np
 import pandas as pd
 
+from src.api import metrics
 from src.api.model_loader import LoadedModel, load_model
 from src.api.schemas import (BatchRequest, BatchResponse, IntakeRecord, ModelInfo, Prediction,
                              PredictResponse, WatchListEntry, WatchListRequest, WatchListResponse)
@@ -99,6 +102,7 @@ async def lifespan(app: FastAPI):
         # Stay up so /health and /ready can report the problem instead of crash-looping.
         app.state.load_error = f"{type(err).__name__}: {err}"
         log.error("Model failed to load: %s", app.state.load_error)
+    metrics.set_model(app.state.model.info if app.state.model else None)
     yield
 
 
@@ -110,8 +114,14 @@ app = FastAPI(title="Shelter Stay Risk API", version="1.0.0", lifespan=lifespan,
 @app.middleware("http")
 async def request_id(request: Request, call_next):
     request.state.request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex
+    started = time.perf_counter()
     response = await call_next(request)
     response.headers["X-Request-ID"] = request.state.request_id
+    route = request.scope.get("route")
+    endpoint = getattr(route, "path", "unmatched")
+    if endpoint != "/metrics":
+        metrics.HTTP_REQUESTS.labels(endpoint=endpoint, status=str(response.status_code)).inc()
+        metrics.HTTP_LATENCY.labels(endpoint=endpoint).observe(time.perf_counter() - started)
     return response
 
 
@@ -120,6 +130,7 @@ async def invalid_request(request: Request, exc: RequestValidationError):
     # Echoing the rejected input back can fail (NaN is not valid JSON) and bloats batch responses,
     # so only say where and why.
     errors = [dict(loc=list(e["loc"]), msg=e["msg"], type=e["type"]) for e in exc.errors()]
+    metrics.observe_rejection(errors)
     return JSONResponse(status_code=422, content={"detail": errors})
 
 
@@ -140,6 +151,10 @@ def score(request: Request, endpoint: str, records: list[IntakeRecord]) -> tuple
     if scores.shape != (len(records),) or not np.isfinite(scores).all():
         raise HTTPException(500, "Model returned an unexpected number of scores or a non-finite score")
     request.app.state.prediction_log.write(endpoint, request.state.request_id, model.info, records, scores)
+    try:
+        metrics.observe_records(endpoint, records, scores, model.vocabulary)
+    except Exception:  # monitoring must never stop scoring
+        log.exception("Could not record monitoring metrics")
     return model, scores
 
 
@@ -161,6 +176,12 @@ def ready(request: Request, response: Response):
     return {"status": "ready", "model_version": request.app.state.model.info["version"]}
 
 
+@app.get("/metrics", include_in_schema=False)
+def prometheus_metrics():
+    body, content_type = metrics.metrics_response()
+    return Response(body, media_type=content_type)
+
+
 @app.get("/model", response_model=ModelInfo)
 def model_info(request: Request):
     return serving_model(request).info
@@ -177,6 +198,7 @@ def reload_model(request: Request, x_admin_token: str | None = Header(default=No
         # Keep serving the current model if the new one cannot be loaded.
         raise HTTPException(503, f"Reload failed, still serving the previous model: {err}") from err
     request.app.state.model, request.app.state.load_error = new, None
+    metrics.set_model(new.info)
     return new.info
 
 

@@ -4,7 +4,10 @@
 #   MLFLOW_TRACKING_URI=http://127.0.0.1:5001 python -m src.modeling.train --champion
 #   docker compose up -d --build api
 #
-# Host ports: MLflow UI on 5001 (5000 is taken by AirPlay on macOS), API on 8000.
+#   docker compose up -d prometheus pushgateway grafana     # monitoring (MONITORING.md)
+#
+# Host ports: MLflow UI on 5001 (5000 is taken by AirPlay on macOS), API on 8000,
+# Prometheus 9090, Pushgateway 9091, Grafana 3000.
 services:
   mlflow:
     build:
@@ -35,5 +38,45 @@ services:
       - ./logs:/app/logs
     restart: unless-stopped
 
+  # ---- Monitoring (role D). Prometheus scrapes the API's /metrics and the Pushgateway, which holds
+  # the results of the batch monitoring job (Evidently drift and backfilled performance).
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    restart: unless-stopped
+
+  pushgateway:
+    image: prom/pushgateway:v1.11.1
+    ports:
+      - "${PUSHGATEWAY_PORT:-9091}:9091"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.0.2
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/shelter_monitoring.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    restart: unless-stopped
+
 volumes:
   mlflow-data:
+  prometheus-data:
+  grafana-data:
