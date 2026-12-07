@@ -1,0 +1,102 @@
+# Alert rules. Prometheus evaluates them every 5 s; firing alerts appear at
+# http://127.0.0.1:9090/alerts and in the "Firing alerts" panel of the Grafana dashboard.
+#
+# Live input and output rules look at the API's counters over the last 2 minutes, so a short burst
+# of bad traffic is not diluted by earlier clean traffic, and keep firing for 5 minutes after the
+# condition clears so the alert can be seen and acted on. Batch rules use the latest monitoring-job
+# result in the Pushgateway and stay firing until a newer result is pushed for that dataset.
+#
+# Reference values come from the clean test-set replay (MODELING.md, DEPLOYMENT.md):
+#   mean risk score 0.222, PR-AUC 0.469, recall at top 20% 35.1%.
+groups:
+  - name: shelter-api-health
+    rules:
+      - alert: ShelterApiDown
+        expr: up{job="shelter-api"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: The scoring API is not answering Prometheus scrapes.
+
+      - alert: ShelterApiSlow
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(shelter_http_request_seconds_bucket{endpoint="/predict"}[5m])))
+          > 0.5
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 latency of /predict is {{ $value | humanizeDuration }}"
+
+  - name: shelter-input-quality
+    rules:
+      # Bad data the API refused with 422 (out-of-range age, invalid sex, outcome fields, ...).
+      - alert: HighRejectionRate
+        expr: >
+          sum(increase(shelter_records_rejected_any_total[2m]))
+          / clamp_min(sum(increase(shelter_records_rejected_any_total[2m])) + sum(increase(shelter_records_scored_total{endpoint!="watchlist"}[2m])), 1)
+          > 0.01
+        for: 10s
+        keep_firing_for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of incoming records were rejected in the last 2 minutes"
+
+      # Values the API accepts but the model never saw in training: the encoder silently ignores
+      # them, so the score loses that information. Only low-cardinality fields; new breeds are normal.
+      - alert: UnseenCategorySpike
+        expr: >
+          sum by (feature) (increase(shelter_feature_unseen_total{feature=~"intake_type|intake_condition|sex"}[2m]))
+          / scalar(clamp_min(sum(increase(shelter_records_scored_total[2m])), 1))
+          > 0.05
+        for: 10s
+        keep_firing_for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.feature }}: {{ $value | humanizePercentage }} of scored records have a value unseen in training"
+
+      # A field that suddenly arrives empty, e.g. a renamed or dropped column upstream.
+      - alert: MissingFeatureSpike
+        expr: >
+          sum by (feature) (increase(shelter_feature_missing_total[2m]))
+          / scalar(clamp_min(sum(increase(shelter_records_scored_total[2m])), 1))
+          > 0.5
+        for: 10s
+        keep_firing_for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.feature }} is empty in {{ $value | humanizePercentage }} of scored records"
+
+  - name: shelter-model-output
+    rules:
+      - alert: RiskScoreShift
+        expr: >
+          abs(
+            sum(increase(shelter_risk_score_sum[2m])) / clamp_min(sum(increase(shelter_risk_score_count[2m])), 1)
+            - 0.222
+          ) > 0.05
+          and sum(increase(shelter_risk_score_count[2m])) > 100
+        for: 10s
+        keep_firing_for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Mean risk score moved {{ $value | printf \"%.3f\" }} away from the reference 0.222"
+
+  - name: shelter-batch-monitoring
+    rules:
+      - alert: FeatureDriftDetected
+        expr: shelter_monitor_drift_share >= 0.3
+        labels: {severity: warning}
+        annotations:
+          summary: "Evidently flags {{ $value | humanizePercentage }} of model inputs as drifted (dataset {{ $labels.dataset }})"
+
+      - alert: ModelRecallDrop
+        expr: shelter_monitor_recall_at_20 < 0.30
+        labels: {severity: critical}
+        annotations:
+          summary: "Recall at top 20% on backfilled labels is {{ $value | humanizePercentage }} (reference 35.1%, dataset {{ $labels.dataset }})"
+
+      - alert: ModelPrAucDrop
+        expr: shelter_monitor_pr_auc < 0.40
+        labels: {severity: critical}
+        annotations:
+          summary: "PR-AUC on backfilled labels is {{ $value | printf \"%.3f\" }} (reference 0.469, dataset {{ $labels.dataset }})"

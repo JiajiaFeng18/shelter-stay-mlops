@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+data
+mlruns
+logs
+reports
+tests
+**/__pycache__
+**/*.pyc
+.DS_Store
+.env
