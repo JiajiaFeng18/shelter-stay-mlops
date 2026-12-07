@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from src.data.harmonize import MODEL_INPUTS, coverage, harmonize, similarity
+from src.data.harmonize import MODEL_INPUTS, coverage, harmonize, mapping_table, similarity, suggestions
 
 
 def vocab():
@@ -71,3 +71,10 @@ def test_model_inputs_match_the_modeling_contract():
 def test_two_tone_color_uses_legacy_slash_format():
     out = harmonize(frame(color=["Black Brown", "Red Merle"]), vocab())
     assert out["color"].tolist() == ["Black/Brown", "Red Merle"]   # no legacy "Red/Merle": left alone
+
+
+def test_reports_work_when_everything_is_recognised():
+    df = frame(intake_type=["Stray"])
+    table = mapping_table(df, harmonize(df, vocab()), vocab())
+    assert table["recognised"].all()
+    assert suggestions(table, vocab()).empty

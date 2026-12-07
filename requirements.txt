@@ -1,6 +1,4 @@
-requests>=2.31
-pandas>=2.1
-pyarrow>=14.0
-pandera>=0.20
-prefect>=2.19
-pytest>=8.0
+# Full pipeline environment (Python 3.12): data steps, Prefect orchestration and training.
+# The model and serving versions are pinned in requirements-model.txt / requirements-api.txt.
+-r requirements-model.txt
+prefect>=3,<4

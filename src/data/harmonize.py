@@ -151,7 +151,8 @@ def mapping_table(raw: pd.DataFrame, mapped: pd.DataFrame, vocab: dict[str, pd.S
                 "basis": basis.get((field, new_value), "generic match" if changed else
                                    ("same name" if legacy_value in vocab[field].index else "no legacy match")),
             })
-    return pd.DataFrame(rows).sort_values(["field", "episodes"], ascending=[True, False])
+    columns = ["field", "new_value", "legacy_value", "episodes", "recognised", "basis"]
+    return pd.DataFrame(rows, columns=columns).sort_values(["field", "episodes"], ascending=[True, False])
 
 
 def _tokens(text: str) -> list[str]:
@@ -183,7 +184,9 @@ def suggestions(table: pd.DataFrame, vocab: dict[str, pd.Series], top: int = 3) 
             rows.append({"field": item["field"], "new_value": item["new_value"], "episodes": item["episodes"],
                          "rank": rank, "legacy_candidate": name, "similarity": score,
                          "legacy_count": int(counts[name])})
-    return pd.DataFrame(rows).sort_values(["episodes", "new_value", "rank"], ascending=[False, True, True])
+    columns = ["field", "new_value", "episodes", "rank", "legacy_candidate", "similarity", "legacy_count"]
+    return (pd.DataFrame(rows, columns=columns)
+            .sort_values(["episodes", "new_value", "rank"], ascending=[False, True, True]))
 
 
 def run() -> dict:
