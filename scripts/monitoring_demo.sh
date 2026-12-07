@@ -59,6 +59,10 @@ if [ "$STEP" = all ] || [ "$STEP" = migration ]; then
   $PYTHON -m scripts.make_migration_set
   $PYTHON -m scripts.replay --input data/processed/migration_set.parquet --name migration --url "$API"
   monitor migration data/processed/migration_labels.parquet
+  say "Same intakes after mapping ShelterBuddy values onto the legacy vocabulary (src/data/harmonize.py)"
+  $PYTHON -m src.data.harmonize
+  $PYTHON -m scripts.replay --input data/processed/migration_set_mapped.parquet --name migration_mapped --url "$API"
+  monitor migration_mapped data/processed/migration_labels.parquet
 fi
 
 say "Done. Reports: reports/deployment/<name>/metrics.json and reports/monitoring/<name>/"

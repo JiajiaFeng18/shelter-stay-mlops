@@ -1,0 +1,256 @@
+field,new_value,legacy_value,episodes,recognised,basis
+breed,American Pit Bull Terrier,Pit Bull,1193,True,renamed
+breed,Labrador Retriever,Labrador Retriever Mix,1015,True,generic match
+breed,Chihuahua - Smooth,Chihuahua Shorthair,550,True,renamed
+breed,German Shepherd,German Shepherd Mix,549,True,generic match
+breed,Mixed Breed,Mixed Breed,334,False,no legacy match
+breed,Australian Cattle Dog,Australian Cattle Dog Mix,234,True,generic match
+breed,Siberian Husky,Siberian Husky,198,True,same name
+breed,Great Pyrenees,Great Pyrenees,150,True,same name
+breed,American Staffordshire Terrier,American Staffordshire Terrier,146,True,same name
+breed,Border Collie,Border Collie Mix,105,True,generic match
+breed,Boxer,Boxer Mix,95,True,generic match
+breed,American Bulldog,American Bulldog Mix,87,True,generic match
+breed,Poodle - Miniature,Miniature Poodle,84,True,renamed
+breed,Yorkshire Terrier,Yorkshire Terrier,80,True,same name
+breed,Maltese Terrier,Maltese Terrier,75,False,no legacy match
+breed,French Bulldog,French Bulldog,75,True,same name
+breed,Anatolian Shepherd,Anatol Shepherd Mix,74,True,legacy name truncated
+breed,Chihuahua - Long-hair,Chihuahua Longhair,74,True,renamed
+breed,Shih Tzu,Shih Tzu,72,True,same name
+breed,Pug,Pug,59,True,same name
+breed,Rottweiler,Rottweiler,57,True,same name
+breed,Australian Shepherd,Australian Shepherd Mix,55,True,generic match
+breed,Cairn Terrier,Cairn Terrier,55,True,same name
+breed,Jack Russell Terrier,Jack Russell Terrier Mix,55,True,generic match
+breed,Schnauzer - Miniature,Miniature Schnauzer Mix,53,True,renamed
+breed,Doberman Pinscher,Doberman Pinsch,52,True,legacy name truncated
+breed,Catahoula Leopard Dog,Catahoula Mix,51,True,renamed
+breed,Shepherd,Shepherd,50,False,no legacy match
+breed,Golden Retriever,Golden Retriever Mix,45,True,generic match
+breed,Beagle,Beagle Mix,42,True,generic match
+breed,Dachshund,Dachshund Mix,41,True,generic match
+breed,Rat Terrier,Rat Terrier Mix,39,True,generic match
+breed,English Bulldog,English Bulldog,37,True,same name
+breed,Terrier,Terrier,37,False,no legacy match
+breed,Mastiff,Mastiff Mix,35,True,generic match
+breed,Black Mouth Cur,Black Mouth Cur Mix,33,True,generic match
+breed,Poodle - Standard,Poodle - Standard,31,False,renamed
+breed,Australian Kelpie,Australian Kelpie Mix,31,True,generic match
+breed,Belgian Shepherd Dog - Malinois,Belgian Malinois,31,True,renamed
+breed,Jack Russell Terrier - Wire-haired,Jack Russell Terrier Mix,28,True,coat variant dropped
+breed,Hound,Hound,28,False,no legacy match
+breed,Belgian Shepherd Dog,Belgian Shepherd Dog,28,False,no legacy match
+breed,Pointer,Pointer Mix,26,True,generic match
+breed,ALASKAN HUSKY,Alaskan Husky,25,True,generic match
+breed,Dachshund - Smooth,Dachshund Mix,24,True,renamed
+breed,Basset Hound,Basset Hound,22,True,same name
+breed,Bullmastiff,Bullmastiff,22,False,no legacy match
+breed,Rhodesian Ridgeback,Rhod Ridgeback Mix,22,True,legacy name truncated
+breed,Great Dane,Great Dane Mix,22,True,generic match
+breed,Plott Hound,Plott Hound Mix,21,True,generic match
+breed,Dachshund - Long-haired,Dachshund Longhair,20,True,renamed
+breed,Fox Terrier - Wire-haired,Wire Hair Fox Terrier,20,True,renamed
+breed,Coonhound,Coonhound,19,False,no legacy match
+breed,Pomeranian,Pomeranian,19,True,same name
+breed,Carolina Dog,Carolina Dog Mix,19,True,generic match
+breed,West Highland White Terrier,West Highland Mix,19,True,legacy name truncated
+breed,Mountain Cur,Mountain Cur,18,False,no legacy match
+breed,Bull Terrier,Bull Terrier,18,True,same name
+breed,Poodle - Toy,Poodle - Toy,17,False,renamed
+breed,Chow Chow,Chow Chow,17,True,same name
+breed,Collie Rough,Collie Rough,16,False,no legacy match
+breed,Coonhound - Redbone,Redbone Hound Mix,16,True,renamed
+breed,Miniature Pinscher,Miniature Pinscher Mix,16,True,generic match
+breed,Border Terrier,Border Terrier Mix,16,True,generic match
+breed,Boston Terrier,Boston Terrier,15,True,same name
+breed,Cocker Spaniel,Cocker Spaniel Mix,14,True,generic match
+breed,Dutch Shepherd,Dutch Shepherd Mix,13,True,generic match
+breed,Cane Corso,Cane Corso,13,True,same name
+breed,Shiba Inu,Shiba Inu Mix,12,True,generic match
+breed,Labradoodle,Labradoodle,12,False,no legacy match
+breed,Dalmatian,Dalmatian Mix,11,True,generic match
+breed,BLUE LACY,Blue Lacy Mix,11,True,generic match
+breed,Shar Pei,Chinese Sharpei,11,True,renamed
+breed,German Shorthaired Pointer,German Shorthair Pointer,9,True,renamed
+breed,Corgi,Corgi,9,False,no legacy match
+breed,Flat Coated Retriever,Flat Coat Retriever Mix,9,True,renamed
+breed,Unknown - DISPATCH ONLY,Unknown - DISPATCH ONLY,9,False,no legacy match
+breed,Dachshund - Wire-haired,Dachshund Wirehair Mix,9,True,renamed
+breed,Weimaraner - Smooth,Weimaraner - Smooth,8,False,no legacy match
+breed,Foxhound,Foxhound,8,False,no legacy match
+breed,Havanese,Havanese,8,False,no legacy match
+breed,Cavalier King Charles Spaniel,Cavalier King Charles Spaniel,8,False,no legacy match
+breed,Dogo Argentino,Dogo Argentino,7,False,no legacy match
+breed,Schnauzer - Standard,Schnauzer - Standard,7,False,no legacy match
+breed,Hungarian Vizsla - Smooth,Hungarian Vizsla - Smooth,7,False,no legacy match
+breed,Whippet,Whippet Mix,7,True,generic match
+breed,Fox Terrier - Smooth,Fox Terrier - Smooth,7,False,no legacy match
+breed,Bohemian Shepherd,Bohemian Shepherd,6,False,no legacy match
+breed,American Foxhound,American Foxhound Mix,6,True,generic match
+breed,Collie Smooth,Collie Smooth Mix,6,True,generic match
+breed,Greyhound,Greyhound,6,False,no legacy match
+breed,Boerboel,Boerboel,6,False,no legacy match
+breed,Fox Terrier,Fox Terrier,6,False,no legacy match
+breed,Alaskan Malamute,Alaskan Malamute,6,True,same name
+breed,Bloodhound,Bloodhound,5,False,no legacy match
+breed,Basenji,Basenji Mix,5,True,generic match
+breed,Lancashire Heeler,Lancashire Heeler,5,False,no legacy match
+breed,Australian Shepherd - Miniature,Australian Shepherd - Miniature,5,False,no legacy match
+breed,Akita (Japanese),Akita (Japanese),5,False,no legacy match
+breed,Norfolk Terrier,Norfolk Terrier Mix,5,True,generic match
+breed,Schnauzer,Schnauzer,5,False,no legacy match
+breed,English Staffordshire Bull Terrier,English Staffordshire Bull Terrier,5,False,no legacy match
+breed,American English Coonhound,American English Coonhound,5,False,no legacy match
+breed,Lhasa Apso,Lhasa Apso,5,True,same name
+breed,Coonhound - Bluetick,Coonhound - Bluetick,5,False,no legacy match
+breed,Beauceron,Beauceron,5,False,no legacy match
+breed,KANGAL,KANGAL,5,False,no legacy match
+breed,Schnauzer - Giant,Schnauzer - Giant,4,False,no legacy match
+breed,Pekingese,Pekingese,4,False,no legacy match
+breed,Pembroke Welsh Corgi,Pembroke Welsh Corgi,4,False,no legacy match
+breed,Nova Scotia Duck Tolling Retriever,Nova Scotia Duck Tolling Retriever,4,False,no legacy match
+breed,Coonhound - Black and Tan,Coonhound - Black and Tan,3,False,no legacy match
+breed,Saint Bernard,Saint Bernard,3,False,no legacy match
+breed,Shetland Sheep Dog,Shetland Sheep Dog,3,False,no legacy match
+breed,English Setter,English Setter,3,False,no legacy match
+breed,American Akita,American Akita,3,False,no legacy match
+breed,Corgi - Cardigan,Corgi - Cardigan,3,False,no legacy match
+breed,Brussels Griffon,Brussels Griffon,3,False,no legacy match
+breed,Irish Terrier,Irish Terrier,3,False,no legacy match
+breed,Finnish Spitz,Finnish Spitz,3,False,no legacy match
+breed,Scottish Terrier,Scottish Terrier,3,False,no legacy match
+breed,German Spitz,German Spitz,3,False,no legacy match
+breed,Pyrenean Mountain Dog,Pyrenean Mountain Dog,2,False,no legacy match
+breed,Treeing Tennessee Brindle,Treeing Tennessee Brindle,2,False,no legacy match
+breed,Affenpinscher,Affenpinscher,2,False,no legacy match
+breed,German Pinscher,German Pinscher,2,False,no legacy match
+breed,Soft-coated Wheaten Terrier,Soft-coated Wheaten Terrier,2,False,no legacy match
+breed,Greater Swiss Mountain Dog,Greater Swiss Mountain Dog,2,False,no legacy match
+breed,ENG POINTER,ENG POINTER,2,False,no legacy match
+breed,Italian Greyhound,Italian Greyhound,2,False,no legacy match
+breed,Bichon Frise,Bichon Frise Mix,2,True,generic match
+breed,English Toy Spaniel,English Toy Spaniel,2,False,no legacy match
+breed,Canaan Dog,Canaan Dog,2,False,no legacy match
+breed,Norwich Terrier,Norwich Terrier,2,False,no legacy match
+breed,Manchester Terrier - Standard,Manchester Terrier - Standard,2,False,no legacy match
+breed,Alaskan Klee Kai,Alaskan Klee Kai,2,False,no legacy match
+breed,Working Kelpie,Working Kelpie,1,False,no legacy match
+breed,Japanese Chin,Japanese Chin,1,False,no legacy match
+breed,WELSH CORGI CAR,WELSH CORGI CAR,1,False,no legacy match
+breed,COCKER SPAN,COCKER SPAN,1,False,no legacy match
+breed,Borzoi,Borzoi,1,False,no legacy match
+breed,Brittany Spaniel,Brittany Spaniel,1,False,no legacy match
+breed,Field Spaniel,Field Spaniel,1,False,no legacy match
+breed,English Cocker Spaniel,English Cocker Spaniel,1,False,no legacy match
+breed,Irish Wolfhound,Irish Wolfhound,1,False,no legacy match
+breed,Airedale Terrier,Airedale Terrier,1,False,no legacy match
+breed,Miniature Dachshund,Miniature Dachshund,1,False,no legacy match
+breed,Bernese Mountain Dog,Bernese Mountain Dog,1,False,no legacy match
+breed,American Eskimo,American Eskimo,1,False,no legacy match
+breed,Parsons Jack Russell Terrier,Parsons Jack Russell Terrier,1,False,no legacy match
+breed,Leonberger,Leonberger,1,False,no legacy match
+breed,Spanish Mastiff,Spanish Mastiff,1,False,no legacy match
+breed,Sloughi,Sloughi,1,False,no legacy match
+breed,Manchester Terrier - Toy,Manchester Terrier - Toy,1,False,no legacy match
+breed,Schipperke,Schipperke,1,False,no legacy match
+breed,Neapolitan Mastiff,Neapolitan Mastiff,1,False,no legacy match
+breed,Welsh Springer Spaniel,Welsh Springer Spaniel,1,False,no legacy match
+breed,Tibetan Spaniel,Tibetan Spaniel,1,False,no legacy match
+breed,Keeshond,Keeshond,1,False,no legacy match
+breed,Coonhound - Treeing Walker,Coonhound - Treeing Walker,1,False,no legacy match
+breed,Newfoundland,Newfoundland,1,False,no legacy match
+breed,Samoyed,Samoyed,1,False,no legacy match
+breed,Spitz,Spitz,1,False,no legacy match
+breed,American Cocker,American Cocker,1,False,no legacy match
+breed,Biewer Terrier,Biewer Terrier,1,False,no legacy match
+breed,Chinook,Chinook,1,False,no legacy match
+breed,Kerry Blue Terrier,Kerry Blue Terrier,1,False,no legacy match
+breed,Chesapeake Bay Retriever,Chesapeake Bay Retriever,1,False,no legacy match
+breed,Pinscher,Pinscher,1,False,no legacy match
+breed,Transylvanian Hound,Transylvanian Hound,1,False,no legacy match
+breed,Petit Basset Griffon Vendeen,Petit Basset Griffon Vendeen,1,False,no legacy match
+breed,AKBASH,AKBASH,1,False,no legacy match
+breed,German Wirehaired Pointer,German Wirehaired Pointer,1,False,no legacy match
+breed,ENG SHEPHERD,ENG SHEPHERD,1,False,no legacy match
+breed,Broholmer,Broholmer,1,False,no legacy match
+breed,WELSH CORGI PEM,WELSH CORGI PEM,1,False,no legacy match
+breed,Bull Terrier - Miniature,Bull Terrier - Miniature,1,False,no legacy match
+color,Black,Black,1759,True,same name
+color,White,White,1399,True,same name
+color,Brown,Brown,923,True,same name
+color,Tan,Tan,853,True,same name
+color,Blue,Blue,253,True,same name
+color,Red,Red,247,True,same name
+color,Brown Brindle,Brown Brindle,241,True,same name
+color,Tri Color,Tricolor,203,True,renamed
+color,Grey,Gray,152,True,spelling
+color,Cream,Cream,150,True,same name
+color,Chocolate,Chocolate,104,True,same name
+color,Brindle,Brown Brindle,77,True,assumed: brindle without a base color; legacy is mostly Brown Brindle
+color,Fawn,Fawn,74,True,same name
+color,Blue Merle,Blue Merle,70,True,same name
+color,Buff,Buff,69,True,same name
+color,Sable,Sable,55,True,same name
+color,Black Brindle,Black Brindle,52,True,same name
+color,Gold,Gold,40,True,same name
+color,Blonde,Blonde,37,False,no legacy match
+color,Black Brown,Black/Brown,33,True,generic match
+color,Red Brown,Red Brown,29,False,no legacy match
+color,Red Merle,Red Merle,22,False,no legacy match
+color,Blue Brindle,Blue Brindle,21,False,no legacy match
+color,Yellow,Yellow,20,True,same name
+color,Apricot,Apricot,16,True,same name
+color,Wheaten,Wheaten,11,False,no legacy match
+color,Rust,Rust,10,False,no legacy match
+color,Bronze,Bronze,10,False,no legacy match
+color,Chestnut,Chestnut,9,False,no legacy match
+color,Ghost Grey,Ghost Grey,8,False,no legacy match
+color,Charcoal,Charcoal,8,False,no legacy match
+color,Sable Fawn/Sooty,Sable Fawn/Sooty,6,False,no legacy match
+color,Merle,Merle,6,False,no legacy match
+color,Silver,Silver,6,False,no legacy match
+color,unknown,unknown,6,False,no legacy match
+color,Chocolate Merle,Chocolate Merle,6,False,no legacy match
+color,Silver Fawn,Silver Fawn,5,False,no legacy match
+color,Fawn Brindle,Fawn Brindle,5,False,no legacy match
+color,Yellow Gold,Yellow Gold,5,False,no legacy match
+color,Unknown,Unknown,5,False,no legacy match
+color,Swiss Tri Color,Swiss Tri Color,4,False,no legacy match
+color,Liver,Liver,4,False,no legacy match
+color,White Merle,White Merle,3,False,no legacy match
+color,Red Roan,Red Roan,3,False,no legacy match
+color,Cinnamon,Cinnamon,3,False,no legacy match
+color,Tan Points,Tan Points,3,False,no legacy match
+color,Sable Agouti,Sable Agouti,3,False,no legacy match
+color,Red Gold,Red Gold,3,False,no legacy match
+color,Ticked,Ticked,2,False,no legacy match
+color,Sandy,Sandy,2,False,no legacy match
+color,Orange Roan,Orange Roan,2,False,no legacy match
+color,Wolf Grey,Wolf Grey,2,False,no legacy match
+color,Tiger Brindle,Tiger Brindle,2,False,no legacy match
+color,Salt and Pepper,Salt and Pepper,2,False,no legacy match
+color,Albino,Albino,1,False,no legacy match
+color,Lemon,Lemon,1,False,no legacy match
+color,Blue Roan,Blue Roan,1,False,no legacy match
+intake_condition,Normal,Normal,766,True,same name
+intake_condition,Injured,Injured,262,True,same name
+intake_condition,Sick,Sick,149,True,same name
+intake_condition,Neonate,Neonatal,27,True,renamed
+intake_condition,MED ATTN,Med Attn,2,True,capitalisation
+intake_condition,MEDICAL,Medical,2,True,capitalisation
+intake_type,ACO - Impound,Stray,2796,True,assumed: animal control picked up a loose dog
+intake_type,Stray,Stray,2417,True,same name
+intake_type,Owner Surrender,Owner Surrender,908,True,same name
+intake_type,Returns,Owner Surrender,333,True,assumed: adopter returns a dog
+intake_type,Agency,Public Assist,319,True,assumed: held for police or another agency
+intake_type,Ambulance,Stray,80,True,assumed: injured loose dog brought in by ambulance
+intake_type,Abandoned,Abandoned,63,True,same name
+intake_type,ACO - Owner Surrender,Owner Surrender,60,True,owner surrender via animal control
+intake_type,Shelter Offspring,Shelter Offspring,36,False,no legacy match
+intake_type,Foster Offspring,Foster Offspring,12,False,no legacy match
+intake_type,Humane Officer Surrendered,Owner Surrender,8,True,owner surrender via humane officer
+intake_type,Ambulance - Owner Surrender,Owner Surrender,5,True,owner surrender via ambulance
+intake_type,Community Animal - Field Services,Stray,4,True,assumed: loose dog found in the field
+intake_type,Cruelty Case Offspring,Cruelty Case Offspring,3,False,no legacy match
+intake_type,Humane Officer,Public Assist,2,True,assumed: seizure or hold by humane officer

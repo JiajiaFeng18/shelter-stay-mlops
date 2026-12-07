@@ -1,0 +1,436 @@
+field,new_value,episodes,rank,legacy_candidate,similarity,legacy_count
+breed,Mixed Breed,334,1,Border Terrier Mix,0.48,43
+breed,Mixed Breed,334,2,Border Terrier,0.48,14
+breed,Mixed Breed,334,3,Rhod Ridgeback Mix,0.4,15
+breed,Maltese Terrier,75,1,Rat Terrier Mix,0.769,77
+breed,Maltese Terrier,75,2,Rat Terrier,0.769,34
+breed,Maltese Terrier,75,3,Bull Terrier,0.667,30
+breed,Shepherd,50,1,Dutch Shepherd Mix,0.727,39
+breed,Shepherd,50,2,German Shepherd Mix,0.696,820
+breed,Shepherd,50,3,German Shepherd,0.696,671
+color,Blonde,37,1,Blue,0.6,147
+color,Blonde,37,2,Sable,0.545,106
+color,Blonde,37,3,Brown,0.545,667
+breed,Terrier,37,1,Rat Terrier Mix,0.778,77
+breed,Terrier,37,2,Rat Terrier,0.778,34
+breed,Terrier,37,3,Bull Terrier,0.737,30
+intake_type,Shelter Offspring,36,1,Owner Surrender,0.438,4758
+intake_type,Shelter Offspring,36,2,Abandoned,0.231,636
+intake_type,Shelter Offspring,36,3,Public Assist,0.2,1519
+breed,Poodle - Standard,31,1,Standard Schnauzer Mix,0.606,28
+breed,Poodle - Standard,31,2,Pomeranian Mix,0.48,14
+breed,Poodle - Standard,31,3,Pomeranian,0.48,21
+color,Red Brown,29,1,Cream/Brown,0.8,10
+color,Red Brown,29,2,Brown Merle,0.8,29
+color,Red Brown,29,3,Brown,0.714,667
+breed,Belgian Shepherd Dog,28,1,German Shepherd Mix,0.686,820
+breed,Belgian Shepherd Dog,28,2,German Shepherd,0.686,671
+breed,Belgian Shepherd Dog,28,3,Anatol Shepherd Mix,0.686,97
+breed,Hound,28,1,Plott Hound Mix,0.625,77
+breed,Hound,28,2,Plott Hound,0.625,51
+breed,Hound,28,3,Basset Hound Mix,0.588,10
+breed,Bullmastiff,22,1,Mastiff Mix,0.778,31
+breed,Bullmastiff,22,2,Mastiff,0.778,28
+breed,Bullmastiff,22,3,Pit Bull Mix,0.526,1316
+color,Red Merle,22,1,White/Blue Merle,0.56,29
+color,Red Merle,22,2,Blue Merle/White,0.56,65
+color,Red Merle,22,3,Red/Black,0.556,33
+color,Blue Brindle,21,1,Black Brindle,0.8,38
+color,Blue Brindle,21,2,Blue Merle,0.727,41
+color,Blue Brindle,21,3,Brown Brindle/Black,0.645,43
+breed,Coonhound,19,1,English Coonhound Mix,0.692,15
+breed,Coonhound,19,2,Dachshund Mix,0.556,119
+breed,Coonhound,19,3,Dachshund,0.556,59
+breed,Mountain Cur,18,1,Black/Tan Hound Mix,0.593,26
+breed,Mountain Cur,18,2,Black/Tan Hound,0.593,20
+breed,Mountain Cur,18,3,Black Mouth Cur Mix,0.593,110
+breed,Poodle - Toy,17,1,Miniature Poodle Mix,0.462,43
+breed,Poodle - Toy,17,2,Miniature Poodle,0.462,63
+breed,Poodle - Toy,17,3,Blue Lacy Mix,0.421,54
+breed,Collie Rough,16,1,Collie Smooth Mix,0.72,17
+breed,Collie Rough,16,2,Carolina Dog Mix,0.583,18
+breed,Collie Rough,16,3,Border Collie Mix,0.48,150
+intake_type,Foster Offspring,12,1,Owner Surrender,0.452,4758
+intake_type,Foster Offspring,12,2,Public Assist,0.345,1519
+intake_type,Foster Offspring,12,3,Stray,0.286,10880
+breed,Labradoodle,12,1,Labrador Retriever Mix,0.552,1388
+breed,Labradoodle,12,2,Labrador Retriever,0.552,667
+breed,Labradoodle,12,3,Miniature Poodle Mix,0.519,43
+color,Wheaten,11,1,White,0.667,1054
+color,Wheaten,11,2,White/Tan,0.5,414
+color,Wheaten,11,3,White/Red,0.5,44
+color,Bronze,10,1,Brown,0.727,667
+color,Bronze,10,2,White/Brown,0.588,591
+color,Bronze,10,3,Cream/Brown,0.588,10
+color,Rust,10,1,Red/Tan,0.364,19
+color,Rust,10,2,Apricot,0.364,14
+color,Rust,10,3,Red Tick,0.333,19
+color,Chestnut,9,1,Chocolate/Tan,0.476,64
+color,Chestnut,9,2,Tan/Cream,0.471,13
+color,Chestnut,9,3,Cream/Tan,0.471,14
+breed,Corgi,9,1,Bichon Frise Mix,0.471,13
+breed,Corgi,9,2,Cocker Spaniel Mix,0.421,12
+breed,Corgi,9,3,Cocker Spaniel,0.421,10
+breed,Unknown - DISPATCH ONLY,9,1,Dachshund Mix,0.4,119
+breed,Unknown - DISPATCH ONLY,9,2,Dachshund,0.4,59
+breed,Unknown - DISPATCH ONLY,9,3,Black/Tan Hound Mix,0.389,26
+breed,Cavalier King Charles Spaniel,8,1,Cocker Spaniel Mix,0.512,12
+breed,Cavalier King Charles Spaniel,8,2,Cocker Spaniel,0.512,10
+breed,Cavalier King Charles Spaniel,8,3,Pit Bull/Australian Cattle Dog,0.475,17
+color,Charcoal,8,1,Chocolate,0.588,83
+color,Charcoal,8,2,Apricot,0.533,14
+color,Charcoal,8,3,Tricolor,0.5,583
+breed,Foxhound,8,1,American Foxhound Mix,0.64,30
+breed,Foxhound,8,2,Plott Hound Mix,0.526,77
+breed,Foxhound,8,3,Plott Hound,0.526,51
+color,Ghost Grey,8,1,Gray,0.429,51
+color,Ghost Grey,8,2,Chocolate,0.421,83
+color,Ghost Grey,8,3,White/Chocolate,0.4,25
+breed,Havanese,8,1,Maltese Mix,0.533,26
+breed,Havanese,8,2,Maltese,0.533,42
+breed,Havanese,8,3,West Highland Mix,0.476,12
+breed,Weimaraner - Smooth,8,1,Weimaraner,0.741,10
+breed,Weimaraner - Smooth,8,2,Rottweiler Mix,0.519,66
+breed,Weimaraner - Smooth,8,3,Rottweiler,0.519,102
+breed,Dogo Argentino,7,1,Carolina Dog Mix,0.615,18
+breed,Dogo Argentino,7,2,American Bulldog Mix,0.467,106
+breed,Dogo Argentino,7,3,American Bulldog,0.467,57
+breed,Fox Terrier - Smooth,7,1,Boston Terrier,0.688,13
+breed,Fox Terrier - Smooth,7,2,Wire Hair Fox Terrier,0.667,10
+breed,Fox Terrier - Smooth,7,3,Rat Terrier Mix,0.621,77
+breed,Hungarian Vizsla - Smooth,7,1,Chihuahua Shorthair Mix,0.476,537
+breed,Hungarian Vizsla - Smooth,7,2,Chihuahua Shorthair,0.476,718
+breed,Hungarian Vizsla - Smooth,7,3,Collie Smooth Mix,0.444,17
+breed,Schnauzer - Standard,7,1,Standard Schnauzer Mix,1.0,28
+breed,Schnauzer - Standard,7,2,Labrador Retriever/Standard Schnauzer,0.655,10
+breed,Schnauzer - Standard,7,3,Miniature Schnauzer Mix,0.486,86
+breed,Boerboel,6,1,Boxer Mix,0.615,168
+breed,Boerboel,6,2,Boxer,0.615,75
+breed,Boerboel,6,3,Border Collie Mix,0.571,150
+breed,Bohemian Shepherd,6,1,German Shepherd Mix,0.812,820
+breed,Bohemian Shepherd,6,2,German Shepherd,0.812,671
+breed,Bohemian Shepherd,6,3,Anatol Shepherd Mix,0.688,97
+color,Chocolate Merle,6,1,Chocolate,0.75,83
+color,Chocolate Merle,6,2,White/Chocolate,0.733,25
+color,Chocolate Merle,6,3,Chocolate/White,0.733,205
+breed,Fox Terrier,6,1,Norfolk Terrier Mix,0.769,12
+breed,Fox Terrier,6,2,Rat Terrier Mix,0.727,77
+breed,Fox Terrier,6,3,Rat Terrier,0.727,34
+breed,Greyhound,6,1,Basset Hound Mix,0.571,10
+breed,Greyhound,6,2,Basset Hound,0.571,14
+breed,Greyhound,6,3,Plott Hound Mix,0.5,77
+color,Merle,6,1,Blue Merle,0.667,41
+color,Merle,6,2,Brown Merle,0.625,29
+color,Merle,6,3,White/Blue Merle,0.476,29
+color,Sable Fawn/Sooty,6,1,Sable/White,0.519,63
+color,Sable Fawn/Sooty,6,2,Sable/Black,0.519,13
+color,Sable Fawn/Sooty,6,3,Sable,0.476,106
+color,Silver,6,1,Sable,0.545,106
+color,Silver,6,2,Tricolor,0.429,583
+color,Silver,6,3,Brown Brindle,0.421,287
+color,unknown,6,1,Brown,0.5,667
+color,unknown,6,2,Brown/Black,0.444,644
+color,unknown,6,3,Black/Brown,0.444,765
+breed,Akita (Japanese),5,1,Akita Mix,0.526,18
+breed,Akita (Japanese),5,2,Akita,0.526,16
+breed,Akita (Japanese),5,3,Great Pyrenees Mix,0.5,132
+breed,American English Coonhound,5,1,English Coonhound Mix,0.791,15
+breed,American English Coonhound,5,2,American Foxhound Mix,0.698,30
+breed,American English Coonhound,5,3,Cardigan Welsh Corgi Mix,0.565,15
+breed,Australian Shepherd - Miniature,5,1,Australian Shepherd Mix,0.792,153
+breed,Australian Shepherd - Miniature,5,2,Australian Shepherd,0.792,57
+breed,Australian Shepherd - Miniature,5,3,German Shepherd/Australian Cattle Dog,0.697,18
+breed,Beauceron,5,1,Beagle Mix,0.533,85
+breed,Beauceron,5,2,Beagle,0.533,33
+breed,Beauceron,5,3,Blue Lacy Mix,0.444,54
+breed,Bloodhound,5,1,Black/Tan Hound Mix,0.56,26
+breed,Bloodhound,5,2,Black/Tan Hound,0.56,20
+breed,Bloodhound,5,3,Basset Hound Mix,0.545,10
+breed,Coonhound - Bluetick,5,1,Black/Tan Hound Mix,0.606,26
+breed,Coonhound - Bluetick,5,2,Black/Tan Hound,0.606,20
+breed,Coonhound - Bluetick,5,3,Basset Hound Mix,0.6,10
+breed,English Staffordshire Bull Terrier,5,1,American Staffordshire Terrier Mix,0.75,26
+breed,English Staffordshire Bull Terrier,5,2,American Staffordshire Terrier,0.75,35
+breed,English Staffordshire Bull Terrier,5,3,Pit Bull/Labrador Retriever,0.557,68
+color,Fawn Brindle,5,1,Brown Brindle,0.8,287
+color,Fawn Brindle,5,2,White/Brown Brindle,0.645,109
+color,Fawn Brindle,5,3,Brown Brindle/White,0.645,570
+breed,KANGAL,5,1,Great Dane Mix,0.5,27
+breed,KANGAL,5,2,Great Dane,0.5,17
+breed,KANGAL,5,3,Beagle Mix,0.5,85
+breed,Lancashire Heeler,5,1,Queensland Heeler Mix,0.588,11
+breed,Lancashire Heeler,5,2,Queensland Heeler,0.588,11
+breed,Lancashire Heeler,5,3,Yorkshire Terrier Mix,0.529,67
+breed,Schnauzer,5,1,Standard Schnauzer Mix,0.667,28
+breed,Schnauzer,5,2,Miniature Schnauzer Mix,0.643,86
+breed,Schnauzer,5,3,Miniature Schnauzer,0.643,49
+color,Silver Fawn,5,1,Fawn/White,0.667,149
+color,Silver Fawn,5,2,Fawn,0.533,63
+color,Silver Fawn,5,3,White/Tan,0.5,414
+color,Unknown,5,1,Brown,0.5,667
+color,Unknown,5,2,Brown/Black,0.444,644
+color,Unknown,5,3,Black/Brown,0.444,765
+color,Yellow Gold,5,1,Yellow,0.706,107
+color,Yellow Gold,5,2,Yellow/White,0.609,31
+color,Yellow Gold,5,3,Gold/White,0.571,17
+color,Liver,4,1,Blue,0.444,147
+color,Liver,4,2,White/Blue,0.4,69
+color,Liver,4,3,White,0.4,1054
+breed,Nova Scotia Duck Tolling Retriever,4,1,Rottweiler/Labrador Retriever,0.54,11
+breed,Nova Scotia Duck Tolling Retriever,4,2,Siberian Husky/Labrador Retriever,0.507,12
+breed,Nova Scotia Duck Tolling Retriever,4,3,Labrador Retriever/Standard Schnauzer,0.507,10
+breed,Pekingese,4,1,Pointer Mix,0.5,87
+breed,Pekingese,4,2,Pointer,0.5,25
+breed,Pekingese,4,3,Great Pyrenees Mix,0.435,132
+breed,Pembroke Welsh Corgi,4,1,Cardigan Welsh Corgi Mix,0.55,15
+breed,Pembroke Welsh Corgi,4,2,Collie Smooth Mix,0.424,17
+breed,Pembroke Welsh Corgi,4,3,Great Pyrenees Mix,0.412,132
+breed,Schnauzer - Giant,4,1,Miniature Schnauzer Mix,0.765,86
+breed,Schnauzer - Giant,4,2,Miniature Schnauzer,0.765,49
+breed,Schnauzer - Giant,4,3,Miniature Schnauzer/Miniature Poodle,0.549,11
+color,Swiss Tri Color,4,1,White/Tricolor,0.621,98
+color,Swiss Tri Color,4,2,Tricolor/White,0.621,36
+color,Swiss Tri Color,4,3,Gold/White,0.48,17
+breed,American Akita,3,1,American Bulldog Mix,0.533,106
+breed,American Akita,3,2,American Bulldog,0.533,57
+breed,American Akita,3,3,Akita Mix,0.526,18
+breed,Brussels Griffon,3,1,Jack Russell Terrier Mix,0.5,92
+breed,Brussels Griffon,3,2,Jack Russell Terrier,0.5,30
+breed,Brussels Griffon,3,3,Basset Hound Mix,0.5,10
+color,Cinnamon,3,1,Tan/Cream,0.471,13
+color,Cinnamon,3,2,Cream/Tan,0.471,14
+color,Cinnamon,3,3,Cream,0.462,130
+breed,Coonhound - Black and Tan,3,1,Black/Tan Hound Mix,0.789,26
+breed,Coonhound - Black and Tan,3,2,Black/Tan Hound,0.789,20
+breed,Coonhound - Black and Tan,3,3,English Coonhound Mix,0.55,15
+breed,Corgi - Cardigan,3,1,Cardigan Welsh Corgi Mix,0.824,15
+breed,Corgi - Cardigan,3,2,Cane Corso,0.583,16
+breed,Corgi - Cardigan,3,3,Cairn Terrier Mix,0.519,64
+intake_type,Cruelty Case Offspring,3,1,Public Assist,0.229,1519
+intake_type,Cruelty Case Offspring,3,2,Owner Surrender,0.162,4758
+intake_type,Cruelty Case Offspring,3,3,Stray,0.148,10880
+breed,English Setter,3,1,German Shepherd Mix,0.483,820
+breed,English Setter,3,2,German Shepherd,0.483,671
+breed,English Setter,3,3,English Bulldog Mix,0.483,12
+breed,Finnish Spitz,3,1,Shih Tzu Mix,0.476,32
+breed,Finnish Spitz,3,2,Shih Tzu,0.476,71
+breed,Finnish Spitz,3,3,Shiba Inu Mix,0.455,16
+breed,German Spitz,3,1,German Shepherd Mix,0.667,820
+breed,German Spitz,3,2,German Shepherd,0.667,671
+breed,German Spitz,3,3,Doberman Pinsch Mix,0.593,39
+breed,Irish Terrier,3,1,Cairn Terrier Mix,0.769,64
+breed,Irish Terrier,3,2,Cairn Terrier,0.769,72
+breed,Irish Terrier,3,3,Rat Terrier Mix,0.75,77
+color,Red Gold,3,1,Gold/White,0.667,17
+color,Red Gold,3,2,Gold,0.667,30
+color,Red Gold,3,3,Red/Black,0.588,33
+color,Red Roan,3,1,Red/Tan,0.8,19
+color,Red Roan,3,2,Tan/Cream,0.588,13
+color,Red Roan,3,3,Cream/Tan,0.588,14
+color,Sable Agouti,3,1,Sable/Black,0.609,13
+color,Sable Agouti,3,2,Sable,0.588,106
+color,Sable Agouti,3,3,Sable/White,0.435,63
+breed,Saint Bernard,3,1,Doberman Pinsch Mix,0.5,39
+breed,Saint Bernard,3,2,Doberman Pinsch,0.5,77
+breed,Saint Bernard,3,3,Pit Bull/Boxer,0.444,21
+breed,Scottish Terrier,3,1,Cairn Terrier Mix,0.69,64
+breed,Scottish Terrier,3,2,Cairn Terrier,0.69,72
+breed,Scottish Terrier,3,3,Rat Terrier Mix,0.667,77
+breed,Shetland Sheep Dog,3,1,Dutch Shepherd Mix,0.562,39
+breed,Shetland Sheep Dog,3,2,German Shepherd Mix,0.545,820
+breed,Shetland Sheep Dog,3,3,German Shepherd,0.545,671
+color,Tan Points,3,1,Tan/Brown,0.632,45
+color,Tan Points,3,2,Brown/Tan,0.632,131
+color,Tan Points,3,3,Tan/Tan,0.588,11
+color,White Merle,3,1,White/Blue Merle,0.815,29
+color,White Merle,3,2,Blue Merle/White,0.815,65
+color,White Merle,3,3,Brown Merle/White,0.786,46
+breed,Affenpinscher,2,1,Miniature Pinscher Mix,0.645,26
+breed,Affenpinscher,2,2,Miniature Pinscher,0.645,17
+breed,Affenpinscher,2,3,Doberman Pinsch Mix,0.571,39
+breed,Alaskan Klee Kai,2,1,Alaskan Malamute,0.688,14
+breed,Alaskan Klee Kai,2,2,Alaskan Husky Mix,0.621,61
+breed,Alaskan Klee Kai,2,3,Alaskan Husky,0.621,71
+breed,Canaan Dog,2,1,Carolina Dog Mix,0.727,18
+breed,Canaan Dog,2,2,American Bulldog Mix,0.538,106
+breed,Canaan Dog,2,3,American Bulldog,0.538,57
+breed,ENG POINTER,2,1,Pointer Mix,0.778,87
+breed,ENG POINTER,2,2,Pointer,0.778,25
+breed,ENG POINTER,2,3,German Shorthair Pointer Mix,0.571,14
+breed,English Toy Spaniel,2,1,Cocker Spaniel Mix,0.545,12
+breed,English Toy Spaniel,2,2,Cocker Spaniel,0.545,10
+breed,English Toy Spaniel,2,3,English Bulldog Mix,0.412,12
+breed,German Pinscher,2,1,Doberman Pinsch Mix,0.8,39
+breed,German Pinscher,2,2,Doberman Pinsch,0.8,77
+breed,German Pinscher,2,3,German Shepherd Mix,0.733,820
+breed,Greater Swiss Mountain Dog,2,1,Rottweiler/Labrador Retriever,0.436,11
+breed,Greater Swiss Mountain Dog,2,2,Belgian Malinois Mix,0.429,47
+breed,Greater Swiss Mountain Dog,2,3,Belgian Malinois,0.429,55
+breed,Italian Greyhound,2,1,Black/Tan Hound Mix,0.562,26
+breed,Italian Greyhound,2,2,Black/Tan Hound,0.562,20
+breed,Italian Greyhound,2,3,Plott Hound Mix,0.5,77
+breed,Manchester Terrier - Standard,2,1,American Staffordshire Terrier Mix,0.596,26
+breed,Manchester Terrier - Standard,2,2,American Staffordshire Terrier,0.596,35
+breed,Manchester Terrier - Standard,2,3,Standard Schnauzer Mix,0.578,28
+breed,Norwich Terrier,2,1,Norfolk Terrier Mix,0.733,12
+breed,Norwich Terrier,2,2,Rat Terrier Mix,0.692,77
+breed,Norwich Terrier,2,3,Rat Terrier,0.692,34
+color,Orange Roan,2,1,Brown Brindle,0.583,287
+color,Orange Roan,2,2,Tan/Tan,0.556,11
+color,Orange Roan,2,3,Gray/Tan,0.526,12
+breed,Pyrenean Mountain Dog,2,1,Great Pyrenees Mix,0.514,132
+breed,Pyrenean Mountain Dog,2,2,Great Pyrenees,0.514,208
+breed,Pyrenean Mountain Dog,2,3,Redbone Hound Mix,0.471,10
+color,Salt and Pepper,2,1,Sable/Black,0.385,13
+color,Salt and Pepper,2,2,Brown Merle,0.385,29
+color,Salt and Pepper,2,3,Brown Merle/White,0.375,46
+color,Sandy,2,1,Tan,0.5,741
+color,Sandy,2,2,Gray,0.444,51
+color,Sandy,2,3,Fawn,0.444,63
+breed,Soft-coated Wheaten Terrier,2,1,Flat Coat Retriever Mix,0.565,20
+breed,Soft-coated Wheaten Terrier,2,2,Wire Hair Fox Terrier,0.542,10
+breed,Soft-coated Wheaten Terrier,2,3,Boston Terrier,0.537,13
+color,Ticked,2,1,Red Tick,0.571,19
+color,Ticked,2,2,Red/Black,0.533,33
+color,Ticked,2,3,Blue Tick,0.533,45
+color,Tiger Brindle,2,1,Brown Brindle,0.692,287
+color,Tiger Brindle,2,2,White/Brown Brindle,0.625,109
+color,Tiger Brindle,2,3,Brown Brindle/White,0.625,570
+breed,Treeing Tennessee Brindle,2,1,Border Terrier Mix,0.462,43
+breed,Treeing Tennessee Brindle,2,2,Border Terrier,0.462,14
+breed,Treeing Tennessee Brindle,2,3,Chinese Sharpei Mix,0.45,18
+color,Wolf Grey,2,1,White/Gray,0.526,96
+color,Wolf Grey,2,2,Gray/White,0.526,110
+color,Wolf Grey,2,3,Gray/Tan,0.471,12
+breed,AKBASH,1,1,Akita Mix,0.545,18
+breed,AKBASH,1,2,Akita,0.545,16
+breed,AKBASH,1,3,Basenji Mix,0.462,12
+breed,Airedale Terrier,1,1,Cairn Terrier Mix,0.759,64
+breed,Airedale Terrier,1,2,Cairn Terrier,0.759,72
+breed,Airedale Terrier,1,3,Rat Terrier Mix,0.667,77
+color,Albino,1,1,Apricot,0.462,14
+color,Albino,1,2,Tan,0.444,741
+color,Albino,1,3,Brown Brindle,0.421,287
+breed,American Cocker,1,1,American Bulldog Mix,0.645,106
+breed,American Cocker,1,2,American Bulldog,0.645,57
+breed,American Cocker,1,3,American Foxhound Mix,0.625,30
+breed,American Eskimo,1,1,American Bulldog Mix,0.645,106
+breed,American Eskimo,1,2,American Bulldog,0.645,57
+breed,American Eskimo,1,3,American Foxhound Mix,0.625,30
+breed,Bernese Mountain Dog,1,1,Black/Tan Hound Mix,0.457,26
+breed,Bernese Mountain Dog,1,2,Black/Tan Hound,0.457,20
+breed,Bernese Mountain Dog,1,3,Belgian Malinois Mix,0.444,47
+breed,Biewer Terrier,1,1,Border Terrier Mix,0.786,43
+breed,Biewer Terrier,1,2,Border Terrier,0.786,14
+breed,Biewer Terrier,1,3,Cairn Terrier Mix,0.741,64
+color,Blue Roan,1,1,Blue/Tan,0.824,34
+color,Blue Roan,1,2,Brown Brindle,0.636,287
+color,Blue Roan,1,3,Blue Merle,0.632,41
+breed,Borzoi,1,1,Boxer Mix,0.545,168
+breed,Borzoi,1,2,Boxer,0.545,75
+breed,Borzoi,1,3,Border Collie Mix,0.526,150
+breed,Brittany Spaniel,1,1,Cocker Spaniel Mix,0.6,12
+breed,Brittany Spaniel,1,2,Cocker Spaniel,0.6,10
+breed,Brittany Spaniel,1,3,Australian Kelpie Mix,0.485,80
+breed,Broholmer,1,1,Boxer Mix,0.571,168
+breed,Broholmer,1,2,Boxer,0.571,75
+breed,Broholmer,1,3,Rottweiler Mix,0.526,66
+breed,Bull Terrier - Miniature,1,1,Bull Terrier,0.706,30
+breed,Bull Terrier - Miniature,1,2,American Pit Bull Terrier Mix,0.638,61
+breed,Bull Terrier - Miniature,1,3,American Pit Bull Terrier,0.638,96
+breed,COCKER SPAN,1,1,Cocker Spaniel Mix,0.88,12
+breed,COCKER SPAN,1,2,Cocker Spaniel,0.88,10
+breed,COCKER SPAN,1,3,Standard Schnauzer Mix,0.483,28
+breed,Chesapeake Bay Retriever,1,1,Flat Coat Retriever Mix,0.605,20
+breed,Chesapeake Bay Retriever,1,2,Labrador Retriever/Border Collie,0.571,25
+breed,Chesapeake Bay Retriever,1,3,Labrador Retriever/Beagle,0.571,11
+breed,Chinook,1,1,Chow Chow Mix,0.5,28
+breed,Chinook,1,2,Chow Chow,0.5,29
+breed,Chinook,1,3,Cane Corso,0.471,16
+breed,Coonhound - Treeing Walker,1,1,Treeing Walker Coonhound Mix,1.0,33
+breed,Coonhound - Treeing Walker,1,2,English Coonhound Mix,0.683,15
+breed,Coonhound - Treeing Walker,1,3,Redbone Hound Mix,0.486,10
+breed,ENG SHEPHERD,1,1,German Shepherd Mix,0.815,820
+breed,ENG SHEPHERD,1,2,German Shepherd,0.815,671
+breed,ENG SHEPHERD,1,3,Anatol Shepherd Mix,0.741,97
+breed,English Cocker Spaniel,1,1,Cocker Spaniel Mix,0.778,12
+breed,English Cocker Spaniel,1,2,Cocker Spaniel,0.778,10
+breed,English Cocker Spaniel,1,3,English Coonhound Mix,0.513,15
+breed,Field Spaniel,1,1,Cocker Spaniel Mix,0.667,12
+breed,Field Spaniel,1,2,Cocker Spaniel,0.667,10
+breed,Field Spaniel,1,3,Chinese Sharpei Mix,0.429,18
+breed,German Wirehaired Pointer,1,1,German Shorthair Pointer Mix,0.816,14
+breed,German Wirehaired Pointer,1,2,German Shorthair Pointer,0.816,14
+breed,German Wirehaired Pointer,1,3,Pointer/Labrador Retriever,0.588,15
+breed,Irish Wolfhound,1,1,Irish Wolfhound/Labrador Retriever,0.612,10
+breed,Irish Wolfhound,1,2,American Foxhound Mix,0.562,30
+breed,Irish Wolfhound,1,3,Basset Hound Mix,0.519,10
+breed,Japanese Chin,1,1,Chinese Sharpei Mix,0.5,18
+breed,Japanese Chin,1,2,Chinese Sharpei,0.5,22
+breed,Japanese Chin,1,3,Bichon Frise Mix,0.48,13
+breed,Keeshond,1,1,Basset Hound Mix,0.5,10
+breed,Keeshond,1,2,Basset Hound,0.5,14
+breed,Keeshond,1,3,Dachshund Mix,0.471,119
+breed,Kerry Blue Terrier,1,1,Border Terrier Mix,0.688,43
+breed,Kerry Blue Terrier,1,2,Border Terrier,0.688,14
+breed,Kerry Blue Terrier,1,3,Bull Terrier,0.667,30
+color,Lemon,1,1,Blue/Tan,0.462,34
+color,Lemon,1,2,Brown Brindle,0.444,287
+color,Lemon,1,3,Blue,0.444,147
+breed,Leonberger,1,1,Boston Terrier,0.5,13
+breed,Leonberger,1,2,Pointer Mix,0.471,87
+breed,Leonberger,1,3,Pointer,0.471,25
+breed,Manchester Terrier - Toy,1,1,Rat Terrier Mix,0.606,77
+breed,Manchester Terrier - Toy,1,2,Rat Terrier,0.606,34
+breed,Manchester Terrier - Toy,1,3,Cairn Terrier Mix,0.571,64
+breed,Miniature Dachshund,1,1,Dachshund Wirehair Mix,0.703,28
+breed,Miniature Dachshund,1,2,Dachshund Longhair Mix,0.649,10
+breed,Miniature Dachshund,1,3,Dachshund Longhair,0.649,16
+breed,Neapolitan Mastiff,1,1,Mastiff Mix,0.56,31
+breed,Neapolitan Mastiff,1,2,Mastiff,0.56,28
+breed,Neapolitan Mastiff,1,3,Australian Kelpie Mix,0.457,80
+breed,Newfoundland,1,1,Black/Tan Hound Mix,0.444,26
+breed,Newfoundland,1,2,Black/Tan Hound,0.444,20
+breed,Newfoundland,1,3,Plott Hound Mix,0.435,77
+breed,Parsons Jack Russell Terrier,1,1,Jack Russell Terrier Mix,0.833,92
+breed,Parsons Jack Russell Terrier,1,2,Jack Russell Terrier,0.833,30
+breed,Parsons Jack Russell Terrier,1,3,Jack Russell Terrier/Chihuahua Shorthair,0.588,15
+breed,Petit Basset Griffon Vendeen,1,1,Basset Hound Mix,0.5,10
+breed,Petit Basset Griffon Vendeen,1,2,Basset Hound,0.5,14
+breed,Petit Basset Griffon Vendeen,1,3,Pit Bull/German Shepherd,0.462,14
+breed,Pinscher,1,1,Pointer Mix,0.667,87
+breed,Pinscher,1,2,Pointer,0.667,25
+breed,Pinscher,1,3,Miniature Pinscher Mix,0.615,26
+breed,Samoyed,1,1,Staffordshire Mix,0.4,87
+breed,Samoyed,1,2,Staffordshire,0.4,62
+breed,Samoyed,1,3,Alaskan Malamute,0.348,14
+breed,Schipperke,1,1,Whippet Mix,0.588,19
+breed,Schipperke,1,2,Harrier Mix,0.471,25
+breed,Schipperke,1,3,Cairn Terrier Mix,0.435,64
+breed,Sloughi,1,1,Dachshund Longhair Mix,0.48,10
+breed,Sloughi,1,2,Dachshund Longhair,0.48,16
+breed,Sloughi,1,3,Bulldog Mix,0.429,19
+breed,Spanish Mastiff,1,1,Mastiff Mix,0.636,31
+breed,Spanish Mastiff,1,2,Mastiff,0.636,28
+breed,Spanish Mastiff,1,3,Dalmatian Mix,0.5,10
+breed,Spitz,1,1,Shih Tzu Mix,0.615,32
+breed,Spitz,1,2,Shih Tzu,0.615,71
+breed,Spitz,1,3,Pointer Mix,0.5,87
+breed,Tibetan Spaniel,1,1,Siberian Husky Mix,0.483,211
+breed,Tibetan Spaniel,1,2,Siberian Husky,0.483,314
+breed,Tibetan Spaniel,1,3,Cocker Spaniel Mix,0.483,12
+breed,Transylvanian Hound,1,1,Black/Tan Hound Mix,0.529,26
+breed,Transylvanian Hound,1,2,Black/Tan Hound,0.529,20
+breed,Transylvanian Hound,1,3,Redbone Hound Mix,0.5,10
+breed,WELSH CORGI CAR,1,1,Cardigan Welsh Corgi Mix,0.857,15
+breed,WELSH CORGI CAR,1,2,Cane Corso,0.56,16
+breed,WELSH CORGI CAR,1,3,Cairn Terrier Mix,0.5,64
+breed,WELSH CORGI PEM,1,1,Cardigan Welsh Corgi Mix,0.629,15
+breed,WELSH CORGI PEM,1,2,Collie Smooth Mix,0.429,17
+breed,WELSH CORGI PEM,1,3,Great Pyrenees Mix,0.414,132
+breed,Welsh Springer Spaniel,1,1,Wire Hair Fox Terrier,0.465,10
+breed,Welsh Springer Spaniel,1,2,Miniature Pinscher Mix,0.45,26
+breed,Welsh Springer Spaniel,1,3,Miniature Pinscher,0.45,17
+breed,Working Kelpie,1,1,Yorkshire Terrier Mix,0.516,67
+breed,Working Kelpie,1,2,Yorkshire Terrier,0.516,109
+breed,Working Kelpie,1,3,German Shorthair Pointer Mix,0.421,14
