@@ -1,0 +1,40 @@
+{
+  "input": "data/processed/test_set.parquet",
+  "url": "http://127.0.0.1:8000",
+  "run_at": "2026-12-06T09:11:07+00:00",
+  "model": {
+    "version": "1",
+    "semver": "1.0.0",
+    "run_id": "46739819b0ce477b8282969ef547281e"
+  },
+  "rows": 6575,
+  "scored": 6575,
+  "rejected": 0,
+  "rejection_reasons": {},
+  "score_mean": 0.22208442960398384,
+  "score_quantiles": {
+    "0.1": 0.04030523370009238,
+    "0.5": 0.1749763380590469,
+    "0.9": 0.4826644575317193
+  },
+  "metrics": {
+    "pr_auc_ap": 0.4692369166102046,
+    "recall_at_20": 0.3511995916283818,
+    "selected": 1315,
+    "caught": 688,
+    "positives": 1959,
+    "episodes": 6575
+  },
+  "daily_watchlist": {
+    "days": 454,
+    "selected": 1499,
+    "caught": 743,
+    "positives": 1959,
+    "recall": 0.37927514037774374
+  },
+  "vs_offline": {
+    "matched": 6575,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "share_identical": 1.0
+  }
+}

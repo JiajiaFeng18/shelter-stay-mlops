@@ -18,3 +18,7 @@ peek_output.txt
 # Generated per-episode data and search history are retained locally and in MLflow.
 /reports/modeling/*/test_scores.parquet
 /reports/modeling/*/flaml.log
+
+# API prediction log and per-episode replay scores
+/logs/
+/reports/deployment/*/scored.parquet
